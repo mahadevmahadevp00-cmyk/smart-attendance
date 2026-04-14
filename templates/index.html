@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>📷 Scan QR</h2>
+
+<button onclick="start()">Start Scanner</button>
+<div id="reader" style="width:300px;"></div>
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<script>
+function start(){
+    const scanner = new Html5Qrcode("reader");
+
+    Html5Qrcode.getCameras().then(devices => {
+        scanner.start(devices[0].id, {fps:10}, qr => {
+
+            fetch('/mark', {
+                method:'POST',
+                headers:{'Content-Type':'application/json'},
+                body: JSON.stringify({
+                    name:"Mahadev",
+                    qr: qr
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert("✅ Attendance Marked!");
+                scanner.stop();
+            });
+
+        });
+    });
+}
+</script>
+
+</body>
+</html>

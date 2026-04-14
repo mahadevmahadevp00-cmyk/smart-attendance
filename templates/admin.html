@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+</head>
+<body>
+
+<h2>📊 Live Attendance</h2>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Time</th>
+        </tr>
+    </thead>
+    <tbody id="table"></tbody>
+</table>
+
+<script>
+function loadData() {
+    fetch('/data')
+    .then(res => res.json())
+    .then(data => {
+        let table = "";
+        data.forEach(row => {
+            table += `<tr>
+                        <td>${row[0]}</td>
+                        <td>${row[1]}</td>
+                      </tr>`;
+        });
+        document.getElementById("table").innerHTML = table;
+    });
+}
+
+setInterval(loadData, 3000);
+loadData();
+</script>
+
+</body>
+</html>
